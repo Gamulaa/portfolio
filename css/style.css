@@ -7,6 +7,25 @@ body {
   background-color: #f4f7fb;
   color: #333;
 }
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
 
 /* Education section */
 #education {
@@ -165,4 +184,37 @@ body {
 }
 header p {
   color: red;
+}
+:root {
+  --primary-color: #2563eb;
+  --secondary-color: #14b8a6;
+  --dark-color: #0f172a;
+  --text-color: #334155;
+  --background-color: #f8fafc;
+  --white-color: #ffffff;
+}
+body {
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-color);
+}
+header p {
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.8;
+}
+main h2 {
+  text-transform: capitalize;
+  letter-spacing: 0.02em;
+}
+nav a {
+  text-decoration: none;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+blockquote {
+  font-style: italic;
+  line-height: 1.8;
 }
