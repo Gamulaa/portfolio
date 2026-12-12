@@ -5,8 +5,6 @@
     <title>Projects | Gemechu Fekadu</title>
     <link rel="icon" type="image/png" href="images/favicon.png" />
     <link rel="stylesheet" href="css/style.css" />
-
-    <!-- Lab 8: Metadata -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Projects built by Gemechu Fekadu." />
     <meta
@@ -16,25 +14,22 @@
     <meta name="author" content="Gemechu Fekadu" />
   </head>
   <body>
-    <!-- Lab 8: Header -->
     <header>
       <h1>My Projects</h1>
-      <nav>
-        <a href="index.html">← Back to Home</a>
-      </nav>
+      <nav><a href="index.html">← Back to Home</a></nav>
     </header>
 
-    <!-- Lab 8: Main -->
     <main>
       <p>
         Details of every project I have built. You can also
         <a href="index.html#contact">contact me</a>.
       </p>
 
-      <!-- Lab 8: Articles -->
-      <article id="simple-calculator">
+      <article id="simple-calculator" class="card">
         <h2>Idea to Real</h2>
+        <!-- Lab 21: screenshot class for float -->
         <img
+          class="screenshot"
           src="images/project-calculator.png"
           alt="Screenshot of the calculator showing 12 + 30 = 42"
           width="400"
@@ -42,7 +37,6 @@
         />
         <p>A calculator that adds, subtracts, multiplies and divides.</p>
 
-        <!-- Lab 11: Video -->
         <h3>Watch the demo</h3>
         <video
           controls
@@ -62,7 +56,6 @@
           Your browser does not support the video tag.
         </video>
 
-        <!-- Lab 12: Details -->
         <details>
           <summary>How I built it</summary>
           <ol>
@@ -78,9 +71,10 @@
         </ul>
       </article>
 
-      <article id="library-management-system">
+      <article id="library-management-system" class="card">
         <h2>Library Management System</h2>
         <img
+          class="screenshot"
           src="images/project-library.png"
           alt="Screenshot of the library system main menu"
           width="400"
@@ -104,41 +98,41 @@
       </article>
 
       <h2>Project Summary</h2>
-      <table border="1" cellpadding="8" cellspacing="0">
-        <caption>
-          Project Summary
-        </caption>
-        <thead>
-          <tr>
-            <th>Project</th>
-            <th>Language</th>
-            <th>Year</th>
-            <th>Link</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Simple Calculator</td>
-            <td>JavaScript</td>
-            <!-- Lab 13: Time -->
-            <td><time datetime="2025">2025</time></td>
-            <td><a href="#simple-calculator">View</a></td>
-          </tr>
-          <tr>
-            <td>Library Management System</td>
-            <td>C++</td>
-            <!-- Lab 13: Time -->
-            <td><time datetime="2026">2026</time></td>
-            <td><a href="#library-management-system">View</a></td>
-          </tr>
-        </tbody>
-        <tfoot>
-          <tr>
-            <th colspan="3">Total projects</th>
-            <th>2</th>
-          </tr>
-        </tfoot>
-      </table>
+      <div class="table-wrap">
+        <table border="1" cellpadding="8" cellspacing="0">
+          <caption>
+            Project Summary
+          </caption>
+          <thead>
+            <tr>
+              <th>Project</th>
+              <th>Language</th>
+              <th>Year</th>
+              <th>Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Simple Calculator</td>
+              <td>JavaScript</td>
+              <td><time datetime="2025">2025</time></td>
+              <td><a href="#simple-calculator">View</a></td>
+            </tr>
+            <tr>
+              <td>Library Management System</td>
+              <td>C++</td>
+              <td><time datetime="2026">2026</time></td>
+              <td><a href="#library-management-system">View</a></td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th colspan="3">Total projects</th>
+              <th>2</th>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
 
       <p>
         Learn more at the
@@ -146,7 +140,6 @@
       </p>
     </main>
 
-    <!-- Lab 8: Footer -->
     <footer>
       <p>&copy; 2026 Gemechu Fekadu. All rights reserved.</p>
     </footer>
