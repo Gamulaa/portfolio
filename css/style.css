@@ -1,262 +1,455 @@
-/* General page styling */
+/* ==========================================
+   Variables (Lab 25)
+   ========================================== */
+:root {
+  --primary: #1f5fa8;
+  --primary-dark: #0b2d55;
+  --accent: hsl(37, 91%, 55%);
+  --text: #22313f;
+  --muted: #5a6b7d;
+  --bg: #f4f6f9;
+  --surface: white;
+  --border: #d5dde8;
+  --overlay: rgba(255, 255, 255, 0.88);
+  --glow: #fff3dc;
+  --space: 1rem;
+  --radius: 0.5rem;
+}
+
+/* ==========================================
+   General page styling
+   ========================================== */
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Poppins", Arial, Helvetica, sans-serif;
+  font-size: 1rem;
   line-height: 1.6;
   margin: 0;
   padding: 20px;
-  background-color: #f4f7fb;
-  color: #333;
+  background-color: var(--bg);
+  color: var(--text);
 }
+
 h1 {
   font-size: 2.5rem;
   font-weight: 700;
 }
-
 h2 {
   font-size: 2rem;
   font-weight: 600;
+  text-transform: capitalize;
+  letter-spacing: 0.02em;
 }
-
 h3 {
   font-size: 1.5rem;
   font-weight: 600;
 }
-
 p {
   font-size: 1rem;
   line-height: 1.6;
 }
 
-/* Education section */
-#education {
-  max-width: 1000px;
-  margin: 40px auto;
-  padding: 30px;
-  background-color: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-}
-
-#education h2 {
-  color: #1f5fa8;
-  font-size: 30px;
-  border-bottom: 3px solid #1f5fa8;
-  padding-bottom: 10px;
-}
-
-#education h3 {
-  color: #1f5fa8;
-  margin-top: 30px;
-  font-size: 21px;
-}
-
-/* Academic tables */
-#education table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 20px 0 30px;
-  text-align: left;
-  overflow-x: auto;
-}
-
-#education caption {
-  font-weight: bold;
-  font-size: 17px;
-  padding: 12px;
-  color: #333;
-}
-
-#education th {
-  background-color: #1f5fa8;
-  color: white;
-  padding: 14px;
-}
-
-#education td {
-  padding: 12px 14px;
-  border: 1px solid #ddd;
-}
-
-#education tbody tr:nth-child(even) {
-  background-color: #f0f5fb;
-}
-
-#education tbody tr:hover {
-  background-color: #e0ecfa;
-}
-
-/* Highlight grades */
-#education td:last-child {
-  font-weight: bold;
-  color: #1f5fa8;
-  text-align: center;
-}
-
-/* Degree progress */
-#education progress {
-  width: 200px;
-  height: 15px;
-  accent-color: #1f5fa8;
-}
-
-/* Mobile responsiveness */
-@media (max-width: 600px) {
-  body {
-    padding: 10px;
-  }
-
-  #education {
-    padding: 15px;
-  }
-
-  #education h2 {
-    font-size: 24px;
-  }
-
-  #education h3 {
-    font-size: 18px;
-  }
-
-  #education table {
-    display: block;
-    overflow-x: auto;
-    white-space: nowrap;
-  }
-}
-/* Horizontal GF Brand Banner */
-.brand-banner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-
-  padding: 20px;
-  max-width: 600px;
-  margin: 20px auto;
-
-  background: #f4f8ff;
-  border-radius: 12px;
-}
-
-/* Logo */
-.brand-banner img {
-  width: 90px;
-  height: 90px;
-  object-fit: contain;
-}
-
-/* Brand Information */
-.brand-info {
-  text-align: left;
-}
-
-.brand-info h2 {
-  color: #1f5fa8;
-  font-size: 25px;
-  margin: 0 0 8px;
-}
-
-.brand-info p {
-  color: #555;
-  font-size: 14px;
-  margin: 0;
-}
-
-/* Responsive Design */
-@media (max-width: 480px) {
-  .brand-banner {
-    gap: 12px;
-    padding: 12px;
-  }
-
-  .brand-banner img {
-    width: 65px;
-    height: 65px;
-  }
-
-  .brand-info h2 {
-    font-size: 18px;
-  }
-
-  .brand-info p {
-    font-size: 12px;
-  }
-}
-header p {
-  color: red;
-}
-:root {
-  --primary-color: #2563eb;
-  --secondary-color: #14b8a6;
-  --dark-color: #0f172a;
-  --text-color: #334155;
-  --background-color: #f8fafc;
-  --white-color: #ffffff;
-}
-body {
-  font-family: "Poppins", sans-serif;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--text-color);
-}
 .tagline {
   font-size: 1.125rem;
   font-weight: 500;
   letter-spacing: 0.02em;
   line-height: 1.8;
+  color: var(--muted);
 }
-main h2 {
-  text-transform: capitalize;
-  letter-spacing: 0.02em;
-}
+
 nav a {
   text-decoration: none;
   font-weight: 500;
   letter-spacing: 0.03em;
 }
+
 blockquote {
   font-style: italic;
   line-height: 1.8;
 }
+
 .btn {
   display: inline-block;
   font-family: inherit;
   font-weight: 600;
   text-decoration: none;
+  background-color: var(--primary);
+  color: white;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
 }
 .btn-secondary {
   font-weight: 500;
+  background-color: var(--accent);
+  color: #22313f;
 }
 .card {
   font-family: inherit;
   line-height: 1.6;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
 }
-#projects > article {
-  border-left: 3px solid var(--secondary-color);
+#projects > article,
+#projects .card {
+  border-left: 3px solid var(--secondary-color, #14b8a6);
 }
-section {
-  color: black;
+.card > p {
+  color: var(--muted);
 }
 
 #contact {
   color: blue;
 }
-
 section#contact {
   color: green;
 }
-a:link {
-  color: var(--primary-color);
+section#contact p {
+  color: var(--text);
 }
 
+a:link {
+  color: var(--primary);
+}
 a:visited {
   color: #6d28d9;
 }
-
 a:hover {
-  color: var(--secondary-color);
+  color: var(--secondary-color, #14b8a6);
 }
-
 a:active {
   color: #c2410c;
+}
+
+/* ==========================================
+   Education section
+   ========================================== */
+#education {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: var(--surface);
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+#education h2 {
+  color: var(--primary);
+  font-size: 30px;
+  border-bottom: 3px solid var(--primary);
+  padding-bottom: 10px;
+}
+#education h3 {
+  color: var(--primary);
+  margin-top: 30px;
+  font-size: 21px;
+}
+
+#education table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0 30px;
+  text-align: left;
+}
+#education caption {
+  font-weight: bold;
+  font-size: 17px;
+  padding: 12px;
+  color: var(--text);
+}
+#education th {
+  background-color: var(--primary);
+  color: white;
+  padding: 14px;
+}
+#education td {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+}
+#education tbody tr:nth-child(even) {
+  background-color: #f0f5fb;
+}
+#education tbody tr:hover {
+  background-color: #e0ecfa;
+}
+#education td:last-child {
+  font-weight: bold;
+  color: var(--primary);
+  text-align: center;
+}
+#education progress {
+  width: 200px;
+  height: 15px;
+  accent-color: var(--primary);
+}
+
+/* ==========================================
+   Brand banner
+   ========================================== */
+.brand-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+  max-width: 600px;
+  margin: 20px auto;
+  background: var(--surface);
+  border-radius: 12px;
+}
+.brand-banner img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+}
+.brand-info {
+  text-align: left;
+}
+.brand-info h2 {
+  color: var(--primary);
+  font-size: 25px;
+  margin: 0 0 8px;
+}
+.brand-info p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+/* ==========================================
+   Forms
+   ========================================== */
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
+  font-size: 1rem;
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+/* ==========================================
+   Chapter 3 Part II
+   ========================================== */
+
+/* ---------- Lab 21: Float and overflow ---------- */
+.screenshot {
+  float: left;
+  width: 45%;
+  margin: 0 1.5rem 1rem 0;
+}
+.card h3,
+.card details {
+  clear: both;
+}
+.card {
+  overflow: auto;
+}
+pre {
+  background-color: #22313f;
+  color: #e4e9f0;
+  padding: 1rem;
+  overflow: auto;
+  border-radius: var(--radius);
+}
+
+/* ---------- Lab 22: Position, z-index, centring ---------- */
+body > nav {
+  position: sticky;
+  top: 0;
+  background-color: var(--primary-dark);
+  text-align: center;
+  padding: 0.5rem;
+  z-index: 100;
+}
+body > nav a {
+  color: white;
+}
+body > nav a:hover {
+  color: var(--accent);
+}
+
+a.back-to-top {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background-color: var(--accent);
+  color: #22313f;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius);
+  z-index: 100;
+}
+
+.card {
+  position: relative;
+}
+.badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background-color: var(--accent);
+  color: #22313f;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 1rem;
+}
+
+.thanks-page {
+  position: relative;
+  min-height: 60vh;
+}
+.thanks-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 420px;
+  padding: 2rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+/* ---------- Lab 23: Flexbox ---------- */
+header {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  padding: 1rem 0;
+}
+#logo,
+header img {
+  margin: 0;
+  border-radius: 50%;
+}
+#logo {
+  border-radius: var(--radius);
+}
+.hero-text,
+.hero-text h1,
+.hero-text .tagline {
+  text-align: left;
+}
+.hero-text h1 {
+  margin: 0 0 0.5rem;
+}
+
+body > nav {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  color: #22313f;
+}
+footer p {
+  margin: 0.25rem 0;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.contact-links p {
+  margin: 0;
+  padding: 0.4rem 0.8rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.skill-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* ---------- Lab 24: Grid ---------- */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.project-grid .card {
+  margin: 0;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 2rem;
+  row-gap: 1rem;
+}
+
+/* ---------- Lab 27: Transitions and animations ---------- */
+.btn,
+nav a {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+.card img {
+  transition: opacity 0.3s ease;
+}
+.card {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.hero-text {
+  animation: fadeUp 0.8s ease-out 0.2s both;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+#logo {
+  animation: spin 1s ease-out;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: 4;
+  }
 }
