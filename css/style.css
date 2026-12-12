@@ -450,6 +450,134 @@ nav a {
     transform: scale(1);
   }
   50% {
-    transform: 4;
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.badge {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* ---------- Lab 26: Responsive design ---------- */
+img {
+  max-width: 100%;
+  height: auto;
+}
+fieldset {
+  min-width: 0;
+}
+select,
+textarea {
+  max-width: 100%;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+
+/* ==========================================
+   Lab 26: Media queries
+   ========================================== */
+@media (max-width: 900px) {
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+  }
+  .hero-text,
+  .hero-text h1,
+  .hero-text .tagline {
+    text-align: center;
+  }
+  h1 {
+    font-size: 2rem;
+  }
+  .project-grid,
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+  .screenshot {
+    float: none;
+    width: 100%;
+    margin: 0 0 1rem;
+  }
+  section,
+  aside {
+    padding: 1rem;
+  }
+  nav a {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+  }
+  footer {
+    flex-direction: column;
+  }
+  #education {
+    padding: 15px;
+  }
+  #education h2 {
+    font-size: 24px;
+  }
+  #education h3 {
+    font-size: 18px;
+  }
+}
+
+/* Old mobile block replaced by Lab 26 queries above */
+@media (max-width: 480px) {
+  .brand-banner {
+    gap: 12px;
+    padding: 12px;
+  }
+  .brand-banner img {
+    width: 65px;
+    height: 65px;
+  }
+  .brand-info h2 {
+    font-size: 18px;
+  }
+  .brand-info p {
+    font-size: 12px;
+  }
+}
+
+/* ---------- Lab 26: Dark mode ---------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary: #6ea8ff;
+    --text: #e4e9f0;
+    --muted: #a9b6c6;
+    --bg: #0f1722;
+    --surface: #1b2635;
+    --border: #2c3a4d;
+    --overlay: rgba(15, 23, 34, 0.9);
+    --glow: #3a2e17;
+  }
+  mark {
+    color: var(--text);
+  }
+}
+
+/* ---------- Lab 26: Coarse pointer (touch) ---------- */
+@media (pointer: coarse) {
+  .btn,
+  nav a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* ---------- Lab 27: Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
   }
 }
