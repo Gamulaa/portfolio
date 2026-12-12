@@ -1,12 +1,9 @@
 <!doctype html>
 <html lang="en">
-  
   <head>
     <meta charset="UTF-8" />
     <title>Gemechu Fekadu | Portfolio</title>
     <link rel="icon" type="image/png" href="images/favicon.png" />
-
-    <!-- Lab 8: Metadata -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
@@ -18,28 +15,22 @@
     />
     <meta name="author" content="Gemechu Fekadu" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-  href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
-  rel="stylesheet"
-/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/style.css" />
-    <p class="tagline" style="color: green;">
-  Your tagline here
-</p>
     <style>
-  header p {
-    color: blue;
-  }
-</style>
+      header p {
+        color: blue;
+      }
+    </style>
   </head>
   <body>
-    <!-- Lab 8: Header -->
-    <header>
-      <!-- Lab 14: Canvas Logo -->
-      
-
-      <h1>Gemechu Fekadu</h1>
+    <!-- Lab 23: Header as flex container -->
+    <header id="top">
+      <canvas id="logo" width="120" height="120">GF logo</canvas>
       <img
         src="images/Professional Portrait in Teal Frame.png"
         alt="Portrait of Gemechu Fekadu smiling"
@@ -47,67 +38,69 @@
         width="200"
         height="200"
       />
-      <p class="tagline">Software Engineering student and aspiring web developer and app developer.</p>
-
-      <!-- Lab 12: Dialog -->
-      <button class="btn"
-        type="button"
-        onclick="document.getElementById('hireDialog').showModal()"
-      >
-        Hire me
-      </button>
-      <dialog id="hireDialog">
-        <h2>Available for internships</h2>
-        <p>
-          I am available for internships and freelance web projects from June
-          2027.
-        </p>
-        <p>
-          <a href="#contact">Send me a message</a> or
-          <a href="files/cv.pdf" download>Download my CV</a>.
+      <div class="hero-text">
+        <h1>Gemechu Fekadu</h1>
+        <p class="tagline">
+          Software Engineering student and aspiring web developer and app
+          developer.
         </p>
         <button
+          class="btn"
           type="button"
-          onclick="document.getElementById('hireDialog').close()"
+          onclick="document.getElementById('hireDialog').showModal()"
         >
-          Close
+          Hire me
         </button>
-      </dialog>
-
-      <!-- Lab 8: Nav -->
-      <nav>
-        <a href="#about">About</a> | <a href="#skills">Skills</a> |
-        <a href="#projects">Projects</a> | <a href="#education">Education</a> |
-        <a href="#contact">Contact</a> |
-        <a href="projects.html">All Projects</a>
-      </nav>
+        <dialog id="hireDialog">
+          <h2>Available for internships</h2>
+          <p>
+            I am available for internships and freelance web projects from June
+            2027.
+          </p>
+          <p>
+            <a href="#contact">Send me a message</a> or
+            <a href="files/cv.pdf" download>Download my CV</a>.
+          </p>
+          <button
+            type="button"
+            onclick="document.getElementById('hireDialog').close()"
+          >
+            Close
+          </button>
+        </dialog>
+      </div>
     </header>
 
-    <!-- Lab 8: Main -->
+    <!-- Lab 22: Nav moved OUTSIDE header so it can be sticky -->
+    <nav>
+      <a href="#about">About</a> | <a href="#skills">Skills</a> |
+      <a href="#projects">Projects</a> | <a href="#education">Education</a> |
+      <a href="#contact">Contact</a> |
+      <a href="projects.html">All Projects</a>
+    </nav>
+
     <main>
-      <!-- Lab 8: Sections & IDs moved from H2 to Section -->
       <section id="about">
         <h2>About Me</h2>
         <p>
           I am a 3<sup>rd</sup> year
           <strong>Software Engineering</strong> student. I <em>really</em> enjoy
           building websites, and my current goal is to
-          <mark>become a full-stack web developer and expert app developer</mark>.
+          <mark>become a full-stack web developer and expert app developer</mark
+          >.
         </p>
         <p>
-          Languages I have used: <b>C++</b>, <b>Java</b>, <b>Javascript</b> and <i>a little </i> of <b>Python</b>
+          Languages I have used: <b>C++</b>, <b>Java</b>, <b>Javascript</b> and
+          <i>a little </i> of <b>Python</b>
         </p>
         <p>
           Fun fact: I drink 2 litres of H<sub>2</sub>O while coding every day.
         </p>
-
-        <!-- Lab 13: Entities -->
         <p>
           My favourite tag is &lt;main&gt;, because it tells the browser where
           the important content is &amp; helps screen readers.
         </p>
 
-        <!-- Lab 11: Audio -->
         <h3>Hear my introduction</h3>
         <audio controls>
           <source src="media/intro.mp3" type="audio/mpeg" />
@@ -115,7 +108,6 @@
         </audio>
       </section>
 
-      <!-- Lab 8: Aside -->
       <aside>
         <h2>What Inspires Me</h2>
         <blockquote>
@@ -127,7 +119,6 @@
         </p>
         <p>Book I am reading: <cite>Atomic Habit</cite> by James Clear</p>
 
-        <!-- Lab 11: Iframe YouTube -->
         <h3>A talk I recommend</h3>
         <iframe
           src="./media/project-demo.mp4"
@@ -138,200 +129,264 @@
         ></iframe>
       </aside>
 
+      <!-- Lab 24: Skills in two-column grid -->
       <section id="skills">
         <h2>Skills</h2>
-        <ul>
-          <li>
-            Programming Languages
-            <ul type="square">
-              <li>Python</li>
-              <li>C++</li>
-              <li>Java</li>
-            </ul>
-          </li>
-          <li>
-            Web Development
-            <ul type="circle">
-              <li><abbr title="HyperText Markup Language">HTML</abbr></li>
-              <li>CSS (learning)</li>
-              <li>JavaScript (next)</li>
-            </ul>
-          </li>
-          <li>
-            Soft Skills
+        <div class="skills-grid">
+          <div>
+            <h3>Programming &amp; Web</h3>
             <ul>
-              <li>Teamwork</li>
-              <li>Presenting</li>
+              <li>
+                Programming Languages
+                <ul type="square">
+                  <li>Python</li>
+                  <li>C++</li>
+                  <li>Java</li>
+                </ul>
+              </li>
+              <li>
+                Web Development
+                <ul type="circle">
+                  <li><abbr title="HyperText Markup Language">HTML</abbr></li>
+                  <li>CSS (learning)</li>
+                  <li>JavaScript (next)</li>
+                </ul>
+              </li>
+              <li>
+                Soft Skills
+                <ul>
+                  <li>Teamwork</li>
+                  <li>Presenting</li>
+                </ul>
+              </li>
             </ul>
-          </li>
-        </ul>
-
-        <h3>My Learning Roadmap</h3>
-        <ol type="1">
-          <li>HTML structure and content</li>
-          <li>CSS layout and design</li>
-          <li>JavaScript and the DOM</li>
-          <li>PHP and databases</li>
-          <li>Deploy my portfolio online</li>
-        </ol>
-
-        <h3>Tools I Use</h3>
-        <dl>
-          <dt>VS Code</dt>
-          <dd>The code editor I use for every lab.</dd>
-          <dt>Chrome DevTools</dt>
-          <dd>Inspects the HTML of any page and helps me find mistakes.</dd>
-          <dt>Git and GitHub</dt>
-          <dd>Saves versions of my code and shares my projects online.</dd>
-        </dl>
-
-        <!-- Lab 12: Meters -->
-        <h3>Skill Levels</h3>
-        <p>
-          <label for="lvl-html">HTML</label>
-          <meter id="lvl-html" value="0.8" min="0" max="1">80%</meter>
-        </p>
-        <p>
-          <label for="lvl-python">Python</label>
-          <meter id="lvl-python" value="0.7" min="0" max="1">70%</meter>
-        </p>
-        <p>
-          <label for="lvl-js">JavaScript</label>
-          <meter
-            id="lvl-js"
-            value="0.2"
-            min="0"
-            max="1"
-            low="0.3"
-            high="0.7"
-            optimum="1"
-          >
-            20%
-          </meter>
-        </p>
+          </div>
+          <div>
+            <h3>Skill Levels</h3>
+            <p class="skill-row">
+              <label for="lvl-html">HTML</label
+              ><meter id="lvl-html" value="0.8" min="0" max="1">80%</meter>
+            </p>
+            <p class="skill-row">
+              <label for="lvl-python">Python</label
+              ><meter id="lvl-python" value="0.7" min="0" max="1">70%</meter>
+            </p>
+            <p class="skill-row">
+              <label for="lvl-js">JavaScript</label
+              ><meter
+                id="lvl-js"
+                value="0.2"
+                min="0"
+                max="1"
+                low="0.3"
+                high="0.7"
+                optimum="1"
+              >
+                20%
+              </meter>
+            </p>
+          </div>
+          <div>
+            <h3>My Learning Roadmap</h3>
+            <ol type="1">
+              <li>HTML structure and content</li>
+              <li>CSS layout and design</li>
+              <li>JavaScript and the DOM</li>
+              <li>PHP and databases</li>
+              <li>Deploy my portfolio online</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Tools I Use</h3>
+            <dl>
+              <dt>VS Code</dt>
+              <dd>The code editor I use for every lab.</dd>
+              <dt>Chrome DevTools</dt>
+              <dd>Inspects the HTML of any page and helps me find mistakes.</dd>
+              <dt>Git and GitHub</dt>
+              <dd>Saves versions of my code and shares my projects online.</dd>
+            </dl>
+          </div>
+        </div>
       </section>
 
+      <!-- Lab 24: Projects in a grid -->
       <section id="projects">
         <h2>Projects</h2>
+        <div class="project-grid">
+          <article class="card">
+            <h3>Simple Calculator</h3>
+            <img
+              src="images/project-calculator.png"
+              alt="Screenshot of the calculator showing 12 + 30 = 42"
+              width="400"
+              height="250"
+            />
+            <p>A calculator that adds, subtracts, multiplies and divides.</p>
+          </article>
 
-        <article class="card">
-          <h3>Simple Calculator</h3>
-          <img
-            src="images/project-calculator.png"
-            alt="Screenshot of the calculator showing 12 + 30 = 42"
-            width="400"
-            height="250"
-          />
-          <p>A calculator that adds, subtracts, multiplies and divides.</p>
-        </article>
+          <article class="card">
+            <!-- Lab 22: New badge -->
+            <h3>Library Management System <span class="badge">New</span></h3>
+            <img
+              src="images/project-library.png"
+              alt="Screenshot of the library system main menu"
+              width="400"
+              height="250"
+            />
+            <p>A console program for borrowing and returning books.</p>
+          </article>
 
-        <article class="card">
-          <h3>Library Management System</h3>
-          <img
-            src="images/project-library.png"
-            alt="Screenshot of the library system main menu"
-            width="400"
-            height="250"
-          />
-          <p>A console program for borrowing and returning books.</p>
-        </article>
-
-        <article class="card">
-          <h3>My First Program</h3>
-          <p>
-            The first thing I wrote in Python was
-            <code>print("Hello, World!")</code>. Later I wrote this loop:
-          </p>
-          <pre><code>for i in range(3):
+          <article class="card">
+            <h3>My First Program</h3>
+            <p>
+              The first thing I wrote in Python was
+              <code>print("Hello, World!")</code>. Later I wrote this loop:
+            </p>
+            <pre><code>for i in range(3):
     print("Hello", i)
+# this loop prints a greeting three times, once for each value of i
 </code></pre>
-        </article>
-
-        <button class="btn btn-secondary"><p><a href="projects.html">See all my projects →</a></p></button>
+          </article>
+        </div>
+        <p><a href="projects.html">See all my projects →</a></p>
       </section>
 
-      
-<section id="education">
-  <h2>Education</h2>
+      <section id="education">
+        <h2>Education</h2>
+        <p>
+          Addis Ababa Science and Technology University,
+          <time datetime="2023-09">September 2023</time> – present
+        </p>
 
-  <p>
-    Addis Ababa Science and Technology University,
-    <time datetime="2023-09">September 2023</time> – present
-  </p>
+        <h3>Second Year – First Semester</h3>
+        <div class="table-wrap">
+          <table border="1">
+            <caption>
+              Academic Results – First Semester
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">No.</th>
+                <th scope="col">Course Name</th>
+                <th scope="col">Grade</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Fundamentals of Programming I</td>
+                <td>B+</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>History</td>
+                <td>A</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Introduction to Software Engineering</td>
+                <td>A-</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>Discrete Mathematics</td>
+                <td>A-</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>Global Trend</td>
+                <td>A-</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td>Probability</td>
+                <td>A-</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-  <h3>Second Year – First Semester</h3>
-  <table border="1">
-    <caption>Academic Results – First Semester</caption>
-    <thead>
-      <tr>
-        <th scope="col">No.</th>
-        <th scope="col">Course Name</th>
-        <th scope="col">Grade</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td>1</td><td>Fundamentals of Programming I</td><td>B+</td></tr>
-      <tr><td>2</td><td>History</td><td>A</td></tr>
-      <tr><td>3</td><td>Introduction to Software Engineering</td><td>A-</td></tr>
-      <tr><td>4</td><td>Discrete Mathematics</td><td>A-</td></tr>
-      <tr><td>5</td><td>Global Trend</td><td>A-</td></tr>
-      <tr><td>6</td><td>Probability</td><td>A-</td></tr>
-    </tbody>
-  </table>
+        <h3>Second Year – Second Semester</h3>
+        <div class="table-wrap">
+          <table border="1">
+            <caption>
+              Academic Results – Second Semester
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">No.</th>
+                <th scope="col">Course Name</th>
+                <th scope="col">Grade</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Database Systems</td>
+                <td>B+</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Data Communication</td>
+                <td>B</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Digital Logic Design (DLD)</td>
+                <td>A-</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>Fundamentals of Programming II</td>
+                <td>A-</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>Economics</td>
+                <td>A</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-  <h3>Second Year – Second Semester</h3>
-  <table border="1">
-    <caption>Academic Results – Second Semester</caption>
-    <thead>
-      <tr>
-        <th scope="col">No.</th>
-        <th scope="col">Course Name</th>
-        <th scope="col">Grade</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td>1</td><td>Database Systems</td><td>B+</td></tr>
-      <tr><td>2</td><td>Data Communication</td><td>B</td></tr>
-      <tr><td>3</td><td>Digital Logic Design (DLD)</td><td>A-</td></tr>
-      <tr><td>4</td><td>Fundamentals of Programming II</td><td>A-</td></tr>
-      <tr><td>5</td><td>Economics</td><td>A</td></tr>
-    </tbody>
-  </table>
-
-  <!-- Lab 12: Progress -->
-  <p>
-    <label for="degree">Degree progress:</label>
-    <progress id="degree" value="40" max="100">40%</progress> 40%
-  </p>
-</section>
+        <p>
+          <label for="degree">Degree progress:</label>
+          <progress id="degree" value="40" max="100">40%</progress> 40%
+        </p>
+      </section>
 
       <section id="contact">
         <h2>Contact</h2>
         <p>Address:<br />Addis Ababa,<br />Ethiopia</p>
-        <p>
-          Email:
-          <a href="mailto:gammachu.fekadu@aastustudent.edu.et"
-            >gammachu.fekadu@aastustudent.edu.et</a
-          >
-        </p>
-        <!-- Lab 13: Entities &nbsp; -->
-        <p>
-          Phone: <a href="tel:+251972627807">+251&nbsp;972&nbsp;62&nbsp;7807</a>
-        </p>
-        <p>
-          GitHub: <a href="https://github.com/Gamulaa">github.com/Gamulaa</a>
-        </p>
-        <p>
-          LinkedIn:
-          <a href="https://linkedin.com/in/gemechu-fekadu-9590573ab"
-            >linkedin.com/in/gemechu-fekadu-9590573ab</a
-          >
-        </p>
-        <p>
-          <a href="files/cv.pdf" download
-            >Download my <abbr title="Curriculum Vitae">CV</abbr> (PDF)</a
-          >
-        </p>
+
+        <!-- Lab 23: Contact links as flex chips -->
+        <div class="contact-links">
+          <p>
+            Email:
+            <a href="mailto:gammachu.fekadu@aastustudent.edu.et"
+              >gammachu.fekadu@aastustudent.edu.et</a
+            >
+          </p>
+          <p>
+            Phone:
+            <a href="tel:+251972627807">+251&nbsp;972&nbsp;62&nbsp;7807</a>
+          </p>
+          <p>
+            GitHub: <a href="https://github.com/Gamulaa">github.com/Gamulaa</a>
+          </p>
+          <p>
+            LinkedIn:
+            <a href="https://linkedin.com/in/gemechu-fekadu-9590573ab"
+              >linkedin.com/in/gemechu-fekadu-9590573ab</a
+            >
+          </p>
+          <p>
+            <a href="files/cv.pdf" download
+              >Download my <abbr title="Curriculum Vitae">CV</abbr> (PDF)</a
+            >
+          </p>
+        </div>
 
         <h3>Connect with me</h3>
         <img
@@ -362,16 +417,14 @@
           />
         </map>
 
-        <!-- Lab 11: Map -->
         <h3>Where I study</h3>
         <iframe
-          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31535.22942575898!2d38.809904215869146!3d8.888547203167432!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x164b82a7e392203f%3A0xb05f440eacc98f9f!2sAddis%20Ababa%20Science%20and%20Technology%20University!5e0!3m2!1sen!2set!4v1793888512173!5m2!1sen!2set" width="600" height="300" title="Map of my university campus"></iframe>
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31535.22942575898!2d38.809904215869146!3d8.888547203167432!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x164b82a7e392203f%3A0xb05f440eacc98f9f!2sAddis%20Ababa%20Science%20and%20Technology%20University!5e0!3m2!1sen!2set!4v1793888512173!5m2!1sen!2set"
           width="600"
           height="300"
           title="Map of my university campus"
         ></iframe>
 
-        <!-- Lab 9 & 10: Form -->
         <h3>Send me a message</h3>
         <form
           action="thank-you.html"
@@ -381,8 +434,12 @@
           <fieldset>
             <legend>Your Details</legend>
             <label for="fullname">Full name:</label>
-            <input type="text" id="fullname" name="fullname" required />
-            <br /><br />
+            <input
+              type="text"
+              id="fullname"
+              name="fullname"
+              required
+            /><br /><br />
             <label for="email">Email:</label>
             <input type="email" id="email" name="email" required />
           </fieldset>
@@ -397,8 +454,7 @@
               name="phone"
               pattern="0[79][0-9]{8}"
               title="10 digits starting with 09 or 07"
-            />
-            <br /><br />
+            /><br /><br />
             <p>Preferred contact method:</p>
             <input
               type="radio"
@@ -414,11 +470,14 @@
               name="contact-method"
               value="phone"
             />
-            <label for="by-phone">Phone Number</label>
-            <br /><br />
+            <label for="by-phone">Phone Number</label><br /><br />
             <label for="meeting">Preferred meeting date:</label>
-            <input type="date" id="meeting" name="meeting" min="2026-11-01" />
-            <br /><br />
+            <input
+              type="date"
+              id="meeting"
+              name="meeting"
+              min="2026-11-01"
+            /><br /><br />
             <label for="weeks">Project length (weeks):</label>
             <input
               type="number"
@@ -427,14 +486,16 @@
               min="1"
               max="52"
               step="1"
-            />
-            <br /><br />
+            /><br /><br />
             <label for="brief">Attach a project brief:</label>
-            <input type="file" id="brief" name="brief" />
-            <br /><br />
+            <input type="file" id="brief" name="brief" /><br /><br />
             <label for="colour">Preferred website colour :</label>
-            <input type="color" id="colour" name="colour" value="#1f5fa8" />
-            <br /><br />
+            <input
+              type="color"
+              id="colour"
+              name="colour"
+              value="#1f5fa8"
+            /><br /><br />
             <label for="rating"
               >How much do you like my portfolio? (1–10)</label
             >
@@ -462,9 +523,8 @@
                 <option value="group-project">Group project</option>
                 <option value="tutoring">Tutoring</option>
               </optgroup>
-              <option value="other">Other</option>
-            </select>
-            <br /><br />
+              <option value="other">Other</option></select
+            ><br /><br />
             <label for="message">Message:</label><br />
             <textarea
               id="message"
@@ -472,8 +532,8 @@
               rows="6"
               cols="40"
               required
-            ></textarea>
-            <br />
+            ></textarea
+            ><br />
             <input type="checkbox" id="copy" name="copy" value="yes" />
             <label for="copy">Send me a copy of this message</label>
           </fieldset>
@@ -485,32 +545,30 @@
       </section>
     </main>
 
-    <!-- Lab 8 & 13: Footer -->
     <div class="brand-banner">
-    <img src="images/gf-logo.png" alt="GF Logo">
-
-    <div class="brand-info">
+      <img src="images/gf-logo.png" alt="GF Logo" />
+      <div class="brand-info">
         <h2>Gemechu Fekadu</h2>
         <p>Software Engineering Student | Web Developer</p>
+      </div>
     </div>
-</div>
 
-    <!-- Lab 14: Canvas Script -->
+    <footer>
+      <p>&copy; 2026 Gemechu Fekadu. All rights reserved.</p>
+    </footer>
+
+    <!-- Lab 22: Back to top -->
+    <a href="#top" class="back-to-top">↑ Top</a>
+
     <script>
       const canvas = document.getElementById("logo");
       const ctx = canvas.getContext("2d");
-
-      // Blue square background
       ctx.fillStyle = "#1f5fa8";
       ctx.fillRect(0, 0, 120, 120);
-
-      // White circle
       ctx.beginPath();
       ctx.arc(60, 60, 45, 0, 2 * Math.PI);
       ctx.fillStyle = "white";
       ctx.fill();
-
-      // Initials in the middle
       ctx.fillStyle = "#1f5fa8";
       ctx.font = "bold 36px Arial";
       ctx.textAlign = "center";
