@@ -2,34 +2,225 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Thank You | Gemechu Fekadu</title>
-    <link rel="icon" type="image/png" href="images/favicon.png" />
-    <link rel="stylesheet" href="css/style.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thank You | Gemechu Fekadu</title>
     <meta
       name="description"
-      content="Thank you for contacting Gemechu Fekadu."
+      content="Thank you for contacting Gemechu Fekadu. Your message has been received."
     />
-    <meta name="keywords" content="contact, thank you" />
+    <meta name="keywords" content="contact, thank you, Gemechu Fekadu" />
     <meta name="author" content="Gemechu Fekadu" />
+    <link rel="icon" type="image/png" href="images/favicon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js-enhanced");
+        try {
+          var saved = localStorage.getItem("gf-theme");
+          if (saved === "light" || saved === "dark") {
+            root.setAttribute("data-theme", saved);
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
-    <header>
-      <h1>Thank you!</h1>
-    </header>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- Lab 22: Centred thank-you box -->
-    <main class="thanks-page">
-      <div class="thanks-box">
+    <!-- Sticky Navigation -->
+    <nav class="site-nav" aria-label="Primary navigation">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand">
+          <img
+            src="images/gf-logo.png"
+            alt="Gemechu Fekadu logo"
+            class="brand-logo"
+            width="36"
+            height="36"
+          />
+          <span>Gemechu Fekadu</span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#skills">Skills</a></li>
+          <li><a href="index.html#projects">Projects</a></li>
+          <li><a href="index.html#education">Education</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="projects.html">All Projects</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="icon-btn"
+            id="themeToggle"
+            aria-label="Toggle color theme"
+            title="Switch light / dark theme"
+          >
+            <svg
+              class="theme-icon-moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg
+              class="theme-icon-sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn nav-toggle"
+            id="navToggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="navLinks"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Confirmation Stage -->
+    <main id="main-content" class="thanks-stage">
+      <div class="thanks-card">
+        <span class="thanks-check" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+        </span>
+
         <h1>Thank you!</h1>
-        <p>Your message has been sent. I will reply within two days.</p>
-        <p>Your message was sent with POST, so it is not shown in the URL.</p>
-        <p><a href="index.html">← Back to Home</a></p>
+        <p>
+          Your message has been sent. I appreciate you reaching out and will
+          reply within two days.
+        </p>
+
+        <div class="thanks-note">
+          Submitted via POST &mdash; your message details are not exposed in the
+          URL.
+        </div>
+
+        <div class="thanks-actions">
+          <a href="index.html" class="btn btn-primary">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M19 12H5m7-7-7 7 7 7" />
+            </svg>
+            Back to Home
+          </a>
+          <a href="projects.html" class="btn btn-secondary">
+            Browse Projects
+          </a>
+        </div>
       </div>
     </main>
 
-    <footer>
-      <p>&copy; 2026 Gemechu Fekadu. All rights reserved.</p>
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom" style="padding-top: 0">
+          <p>&copy; 2026 Gemechu Fekadu. All rights reserved.</p>
+          <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="index.html#contact">Contact</a>
+          </div>
+        </div>
+      </div>
     </footer>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var themeToggle = document.getElementById("themeToggle");
+        if (themeToggle) {
+          themeToggle.addEventListener("click", function () {
+            var current = root.getAttribute("data-theme");
+            var prefersDark = window.matchMedia(
+              "(prefers-color-scheme: dark)",
+            ).matches;
+            var isDark = current ? current === "dark" : prefersDark;
+            var next = isDark ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            try {
+              localStorage.setItem("gf-theme", next);
+            } catch (e) {}
+          });
+        }
+
+        var navToggle = document.getElementById("navToggle");
+        var navLinks = document.getElementById("navLinks");
+        function closeNav() {
+          if (!navToggle || !navLinks) return;
+          navLinks.classList.remove("is-open");
+          navToggle.setAttribute("aria-expanded", "false");
+        }
+        if (navToggle && navLinks) {
+          navToggle.addEventListener("click", function () {
+            var open = navLinks.classList.toggle("is-open");
+            navToggle.setAttribute("aria-expanded", String(open));
+          });
+          navLinks.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", closeNav);
+          });
+          document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") closeNav();
+          });
+        }
+      })();
+    </script>
   </body>
 </html>
