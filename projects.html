@@ -2,146 +2,491 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Projects | Gemechu Fekadu</title>
-    <link rel="icon" type="image/png" href="images/favicon.png" />
-    <link rel="stylesheet" href="css/style.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Projects built by Gemechu Fekadu." />
+    <title>Projects | Gemechu Fekadu</title>
+    <meta
+      name="description"
+      content="Detailed breakdown of software and web projects built by Gemechu Fekadu, including a JavaScript calculator and a C++ library management system."
+    />
     <meta
       name="keywords"
-      content="Gemechu Fekadu, projects, calculator, library system"
+      content="Gemechu Fekadu, projects, Simple Calculator, Library Management System, C++, JavaScript"
     />
     <meta name="author" content="Gemechu Fekadu" />
+    <link rel="icon" type="image/png" href="images/favicon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js-enhanced");
+        try {
+          var saved = localStorage.getItem("gf-theme");
+          if (saved === "light" || saved === "dark") {
+            root.setAttribute("data-theme", saved);
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
-    <header>
-      <h1>My Projects</h1>
-      <nav><a href="index.html">← Back to Home</a></nav>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Sticky Navigation -->
+    <nav class="site-nav" aria-label="Primary navigation">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand">
+          <img
+            src="images/gf-logo.png"
+            alt="Gemechu Fekadu logo"
+            class="brand-logo"
+            width="36"
+            height="36"
+          />
+          <span>Gemechu Fekadu</span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#skills">Skills</a></li>
+          <li><a href="index.html#projects">Featured</a></li>
+          <li><a href="index.html#education">Education</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="projects.html" aria-current="page">All Projects</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="icon-btn"
+            id="themeToggle"
+            aria-label="Toggle color theme"
+            title="Switch light / dark theme"
+          >
+            <svg
+              class="theme-icon-moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg
+              class="theme-icon-sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+
+          <a
+            href="index.html#contact"
+            class="btn btn-primary btn-sm nav-cta-desktop"
+          >
+            Contact Me
+          </a>
+
+          <button
+            type="button"
+            class="icon-btn nav-toggle"
+            id="navToggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="navLinks"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <header id="top" class="page-hero">
+      <div class="container page-hero-inner">
+        <div class="page-hero-copy">
+          <a href="index.html" class="text-link">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M19 12H5m7-7-7 7 7 7" />
+            </svg>
+            Back to Home
+          </a>
+          <h1>My Projects</h1>
+          <p class="section-lead">
+            Detailed overview of every featured project I have built &mdash;
+            from turning ideas into working browser tools to managing console
+            data with C++. Have feedback?
+            <a href="index.html#contact">Contact me</a>.
+          </p>
+        </div>
+
+        <div class="page-hero-stats" aria-label="Project statistics">
+          <div class="stat-item">
+            <strong>02</strong>
+            <span>Projects</span>
+          </div>
+          <div class="stat-item">
+            <strong>JS &amp; C++</strong>
+            <span>Core Stack</span>
+          </div>
+          <div class="stat-item">
+            <strong>2025&ndash;26</strong>
+            <span>Timeline</span>
+          </div>
+        </div>
+      </div>
     </header>
 
-    <main>
-      <p>
-        Details of every project I have built. You can also
-        <a href="index.html#contact">contact me</a>.
-      </p>
+    <main id="main-content">
+      <!-- Case Studies -->
+      <section class="section">
+        <div class="container case-stack">
+          <!-- Case Study 1: Simple Calculator -->
+          <article id="simple-calculator" class="case-card reveal">
+            <div class="case-grid">
+              <div class="case-media">
+                <img
+                  src="images/project-calculator.png"
+                  alt="Screenshot of the calculator showing 12 + 30 = 42"
+                  width="640"
+                  height="400"
+                />
+              </div>
 
-      <article id="simple-calculator" class="card">
-        <h2>Idea to Real</h2>
-        <!-- Lab 21: screenshot class for float -->
-        <img
-          class="screenshot"
-          src="images/project-calculator.png"
-          alt="Screenshot of the calculator showing 12 + 30 = 42"
-          width="400"
-          height="250"
-        />
-        <p>A calculator that adds, subtracts, multiplies and divides.</p>
+              <div class="case-content">
+                <div class="case-meta">
+                  <span class="eyebrow">Project 01</span>
+                  <span class="project-year"
+                    ><time datetime="2025">2025</time></span
+                  >
+                </div>
+                <h2>Simple Calculator</h2>
+                <p>
+                  Turning an everyday idea into a working web utility: a clean
+                  calculator that handles addition, subtraction, multiplication,
+                  and division with immediate feedback and clear layout.
+                </p>
 
-        <h3>Watch the demo</h3>
-        <video
-          controls
-          poster="images/project-demo-poster.jpg"
-          width="640"
-          height="360"
-        >
-          <source src="media/project-demo.mp4" type="video/mp4" />
-          <source src="media/project-demo.webm" type="video/webm" />
-          <track
-            src="media/project-demo.vtt"
-            kind="captions"
-            srclang="en"
-            label="English"
-            default
-          />
-          Your browser does not support the video tag.
-        </video>
+                <ul class="tag-list" aria-label="Technologies used">
+                  <li class="tag tag-accent">
+                    <abbr title="HyperText Markup Language">HTML</abbr>
+                  </li>
+                  <li class="tag tag-accent">JavaScript</li>
+                </ul>
 
-        <details>
-          <summary>How I built it</summary>
-          <ol>
-            <li>Designed the layout</li>
-            <li>Wrote the HTML form</li>
-            <li>Added JavaScript logic</li>
-            <li>Tested all operations</li>
-          </ol>
-        </details>
-        <ul>
-          <li><abbr title="HyperText Markup Language">HTML</abbr></li>
-          <li>JavaScript</li>
-        </ul>
-      </article>
+                <details class="build-details" open>
+                  <summary>How I built it</summary>
+                  <ol>
+                    <li>Designed the layout</li>
+                    <li>Wrote the HTML form</li>
+                    <li>Added JavaScript logic</li>
+                    <li>Tested all operations</li>
+                  </ol>
+                </details>
+              </div>
+            </div>
 
-      <article id="library-management-system" class="card">
-        <h2>Library Management System</h2>
-        <img
-          class="screenshot"
-          src="images/project-library.png"
-          alt="Screenshot of the library system main menu"
-          width="400"
-          height="250"
-        />
-        <p>A console program for borrowing and returning books.</p>
+            <div class="case-video-band">
+              <div class="case-video-copy">
+                <h3>Watch the demo</h3>
+                <p>
+                  A quick walkthrough showing input entry, calculation flow, and
+                  results on screen.
+                </p>
+              </div>
+              <div class="video-frame">
+                <video
+                  controls
+                  preload="metadata"
+                  poster="images/project-demo-poster.jpg"
+                  width="640"
+                  height="360"
+                >
+                  <source src="media/project-demo.mp4" type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+            </div>
+          </article>
 
-        <details>
-          <summary>How I built it</summary>
-          <ol>
-            <li>Designed the database</li>
-            <li>Wrote the borrow/return functions</li>
-            <li>Added search</li>
-            <li>Tested with sample data</li>
-          </ol>
-        </details>
-        <ul>
-          <li>C++</li>
-          <li>File I/O</li>
-        </ul>
-      </article>
+          <!-- Case Study 2: Library Management System -->
+          <article id="library-management-system" class="case-card reveal">
+            <div class="case-grid is-reversed">
+              <div class="case-media">
+                <img
+                  src="images/project-library.png"
+                  alt="Screenshot of the library system main menu"
+                  width="640"
+                  height="400"
+                />
+              </div>
 
-      <h2>Project Summary</h2>
-      <div class="table-wrap">
-        <table border="1" cellpadding="8" cellspacing="0">
-          <caption>
-            Project Summary
-          </caption>
-          <thead>
-            <tr>
-              <th>Project</th>
-              <th>Language</th>
-              <th>Year</th>
-              <th>Link</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Simple Calculator</td>
-              <td>JavaScript</td>
-              <td><time datetime="2025">2025</time></td>
-              <td><a href="#simple-calculator">View</a></td>
-            </tr>
-            <tr>
-              <td>Library Management System</td>
-              <td>C++</td>
-              <td><time datetime="2026">2026</time></td>
-              <td><a href="#library-management-system">View</a></td>
-            </tr>
-          </tbody>
-          <tfoot>
-            <tr>
-              <th colspan="3">Total projects</th>
-              <th>2</th>
-            </tr>
-          </tfoot>
-        </table>
-      </div>
+              <div class="case-content">
+                <div class="case-meta">
+                  <span class="eyebrow">Project 02</span>
+                  <span class="project-year"
+                    ><time datetime="2026">2026</time></span
+                  >
+                  <span class="tag tag-amber">New</span>
+                </div>
+                <h2>Library Management System</h2>
+                <p>
+                  A structured console program for borrowing and returning
+                  books, searching catalog records quickly, and saving state
+                  reliably with C++ file I/O.
+                </p>
 
-      <p>
-        Learn more at the
-        <a href="https://www.w3.org/">official W3C HTML reference</a>.
-      </p>
+                <ul class="tag-list" aria-label="Technologies used">
+                  <li class="tag tag-accent">C++</li>
+                  <li class="tag tag-accent">File I/O</li>
+                </ul>
+
+                <details class="build-details">
+                  <summary>How I built it</summary>
+                  <ol>
+                    <li>Designed the database</li>
+                    <li>Wrote the borrow/return functions</li>
+                    <li>Added search</li>
+                    <li>Tested with sample data</li>
+                  </ol>
+                </details>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Project Summary Table -->
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="eyebrow">Index</p>
+            <h2>Project Summary</h2>
+          </div>
+
+          <div class="table-card reveal">
+            <div class="table-wrap">
+              <table class="data-table">
+                <caption>
+                  Project Summary
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Project</th>
+                    <th scope="col">Language</th>
+                    <th scope="col">Year</th>
+                    <th scope="col" class="col-grade">Link</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="col-course">Simple Calculator</td>
+                    <td>JavaScript</td>
+                    <td><time datetime="2025">2025</time></td>
+                    <td class="col-grade">
+                      <a href="#simple-calculator" class="text-link">View</a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="col-course">Library Management System</td>
+                    <td>C++</td>
+                    <td><time datetime="2026">2026</time></td>
+                    <td class="col-grade">
+                      <a href="#library-management-system" class="text-link"
+                        >View</a
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <th colspan="3" scope="row">Total projects</th>
+                    <th class="col-grade">2</th>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <div class="resource-callout reveal">
+            <span>
+              Want to explore web standards? Learn more at the
+              <a
+                href="https://www.w3.org/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                official W3C HTML reference </a
+              >.
+            </span>
+            <a href="index.html#contact" class="btn btn-primary btn-sm">
+              Start a Conversation
+            </a>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <footer>
-      <p>&copy; 2026 Gemechu Fekadu. All rights reserved.</p>
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="brand-banner">
+            <img
+              src="images/gf-logo.png"
+              alt="GF Logo"
+              width="52"
+              height="52"
+            />
+            <div class="brand-info">
+              <strong>Gemechu Fekadu</strong>
+              <p>Software Engineering Student &middot; Web Developer</p>
+            </div>
+          </div>
+
+          <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#skills">Skills</a>
+            <a href="index.html#education">Education</a>
+            <a href="index.html#contact">Contact</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2026 Gemechu Fekadu. All rights reserved.</p>
+          <p>Addis Ababa Science and Technology University</p>
+        </div>
+      </div>
     </footer>
+
+    <a
+      href="#top"
+      class="back-to-top"
+      id="backToTop"
+      aria-label="Back to top"
+      title="Back to top"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m18 15-6-6-6 6" />
+      </svg>
+    </a>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var themeToggle = document.getElementById("themeToggle");
+        if (themeToggle) {
+          themeToggle.addEventListener("click", function () {
+            var current = root.getAttribute("data-theme");
+            var prefersDark = window.matchMedia(
+              "(prefers-color-scheme: dark)",
+            ).matches;
+            var isDark = current ? current === "dark" : prefersDark;
+            var next = isDark ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            try {
+              localStorage.setItem("gf-theme", next);
+            } catch (e) {}
+          });
+        }
+
+        var navToggle = document.getElementById("navToggle");
+        var navLinks = document.getElementById("navLinks");
+        function closeNav() {
+          if (!navToggle || !navLinks) return;
+          navLinks.classList.remove("is-open");
+          navToggle.setAttribute("aria-expanded", "false");
+        }
+        if (navToggle && navLinks) {
+          navToggle.addEventListener("click", function () {
+            var open = navLinks.classList.toggle("is-open");
+            navToggle.setAttribute("aria-expanded", String(open));
+          });
+          navLinks.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", closeNav);
+          });
+          document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") closeNav();
+          });
+        }
+
+        var backToTop = document.getElementById("backToTop");
+        if (backToTop) {
+          window.addEventListener(
+            "scroll",
+            function () {
+              backToTop.classList.toggle("is-visible", window.scrollY > 300);
+            },
+            { passive: true },
+          );
+        }
+
+        if ("IntersectionObserver" in window) {
+          var obs = new IntersectionObserver(
+            function (entries, observer) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("is-visible");
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.1 },
+          );
+          document.querySelectorAll(".reveal").forEach(function (el) {
+            obs.observe(el);
+          });
+        } else {
+          document.querySelectorAll(".reveal").forEach(function (el) {
+            el.classList.add("is-visible");
+          });
+        }
+      })();
+    </script>
   </body>
 </html>
